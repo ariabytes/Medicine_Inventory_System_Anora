@@ -1,10 +1,10 @@
 <x-app-layout>
     <x-slot name="header">
-        <div>
+        <div class="flex justify-between">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
                 {{ __('Medicines') }}
             </h2>
-            <a href="{{ route('medicine.create') }}">Add Medicine</a>
+            <a href="{{ route('medicine.create') }}" class="px-4 py-2 rounded-lg bg-blue-500 hover:bg-blue-600 text-white">Add Medicine</a>
         </div>
     </x-slot>
 
@@ -14,7 +14,7 @@
 
                 {{-- SEARCH & FILTER --}}
                 <div class="p-6">
-                    <form method="GET" action="{{ route('medicine.index') }}" class="p-4 flex gap-2">
+                    <form method="GET" action="{{ route('medicine.index') }}" class="flex gap-2">
     
                         {{-- Search --}}
                         <input 
@@ -45,7 +45,7 @@
 
                     </form>
                 </div>
-
+                <hr>
                 {{-- TABLE --}}
                 <div class="overflow-x-auto p-4">
                 <table class="w-full border border-gray-300">
@@ -74,12 +74,14 @@
                                 <td class="border px-4 py-2">{{ $med->exp_status }}</td>
                                 <td class="border px-4 py-2">{{ $med->price }}</td>
                                 <td class="border px-4 py-2">
-                                    <a href="{{ route('medicine.edit', $med->id) }}">Edit</a>
-                                    <form action="{{ route('medicine.destroy', $med->id)}}" method="POST" onsubmit="return confirm('Delete medicine record?')">
+                                    <div class="flex gap-2">
+                                    <a href="{{ route('medicine.edit', $med->id) }}" class="px-4 py-1 rounded-lg bg-yellow-500 hover:bg-yellow-600 text-white">Edit</a>
+                                    <form action="{{ route('medicine.destroy', $med->id)}}" method="POST" onsubmit="return confirm('Delete medicine record?')" class="px-4 py-1 rounded-lg bg-red-500 hover:bg-red-600 text-white">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit">Delete</button>
                                     </form>
+                                    </div>
                                 </td>
                             </tr>
                         @empty
@@ -87,7 +89,9 @@
                         @endforelse  
                     </tbody>
                 </table>
-                <a href="{{ route('medicine.export.pdf') }}">Export PDF</a>
+                    <div class="mt-8">
+                        <a href="{{ route('medicine.export.pdf') }}" class="px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300 text-gray-900">Export PDF</a>
+                    </div>
                 </div>
             </div>
         </div>

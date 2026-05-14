@@ -2,8 +2,22 @@
 <html lang="en">
 <head>
     <title>MEDICINE PDF</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: Arial, sans-serif;
+        }
+        th, td {
+            border: 1px solid #000000;
+            padding: 10px;
+        }
+    </style>
 </head>
 <body>
+    <header>
+        <h1>Medicine List</h1>
+    </header>
     <table>
         <thead>
             <tr>

@@ -20,15 +20,15 @@
 
                     <div class="py-2 text-gray-900 text-semibold">
                         <label>Medicine Name</label>
-                        <input required type="text" name="medicine_name" value="{{ $medicine->medicine_name }}">
+                        <input required type="text" name="medicine_name" value="{{ $medicine->medicine_name }}" class="w-full rounded-lg px-4 py-2">
                     </div>
                     <div class="py-2 text-gray-900 text-semibold">
                         <label>Generic Name</label>
-                        <input required type="text" name="generic_name" value="{{ $medicine->generic_name }}">
+                        <input required type="text" name="generic_name" value="{{ $medicine->generic_name }}" class="w-full rounded-lg px-4 py-2">
                     </div>
                     <div class="py-2 text-gray-900 text-semibold">
                         <label>Category</label>
-                        <select name="category" class="border px-8 py-2 rounded">
+                        <select name="category" class="w-full rounded-lg px-4 py-2">
                             <option value="">All Categories</option>
                             <option value="Tablet" {{ $medicine->category == 'Tablet' ? 'selected' : '' }}>Tablet</option>
                             <option value="Capsule" {{ $medicine->category == 'Capsule' ? 'selected' : '' }}>Capsule</option>
@@ -38,15 +38,15 @@
                     </div>
                     <div class="py-2 text-gray-900 text-semibold">
                         <label>Quantity</label>
-                        <input required type="number" name="quantity" value="{{ $medicine->quantity }}">
+                        <input required type="number" name="quantity" value="{{ $medicine->quantity }}" class="w-full rounded-lg px-4 py-2">
                     </div>
                     <div class="py-2 text-gray-900 text-semibold">
                         <label>Expiration Date</label>
-                        <input required type="date" name="exp_date" value="{{ $medicine->exp_date }}">
+                        <input required type="date" name="exp_date" value="{{ $medicine->exp_date }}" class="w-full rounded-lg px-4 py-2">
                     </div>
                     <div class="py-2 text-gray-900 text-semibold">
                         <label>Expiration Status</label>
-                        <select required name="exp_status" class="border px-8 py-2 rounded">
+                        <select required name="exp_status" class="w-full rounded-lg px-4 py-2">
                             <option value="">-- Select Status --</option>
                             <option value="Available" {{ $medicine->exp_status == 'Available' ? 'selected' : '' }}>Available</option>
                             <option value="Expired" {{ $medicine->exp_status == 'Expired' ? 'selected' : '' }}>Expired</option>
@@ -54,12 +54,13 @@
                     </div>
                     <div class="py-2 text-gray-900 text-semibold">
                         <label>Price</label>
-                        <input required type="number" name="price" value="{{ $medicine->price }}">
+                        <input required type="number" name="price" value="{{ $medicine->price }}" class="w-full rounded-lg px-4 py-2">
                     </div>
 
-                    <div class="py-6">
-                        <button type="submit">Confirm Edit</button>
-                        <a href="{{ route('medicine.index') }}">Cancel</a>
+                    <div class="flex justify-between py-6">
+                        
+                        <a href="{{ route('medicine.index') }}" class="px-4 py-2 rounded-lg bg-gray-500 hover:bg-gray-600 text-white">Cancel</a>
+                        <button type="submit" class="px-4 py-2 rounded-lg bg-yellow-500 hover:bg-yellow-600 text-white">Confirm Edit</button>
                     </div>
                 </form>
             </div>
